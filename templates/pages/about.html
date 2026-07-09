@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load markdown_tags %}
+
+{% block title %}
+    About Me
+{% endblock title %}
+
+{% block content %}
+<div class="bg-white">
+    <div class="container mx-auto px-6 lg:px-8 py-16 lg:py-24">
+        {% if about_page %}
+            <main class="prose prose-lg max-w-none">
+                <h1 class="font-serif text-4xl lg:text-5xl font-bold text-dark-blue mb-8">About Me</h1>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Professional Biography</h2>
+                    <div>{{ about_page.professional_biography|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Academic Journey</h2>
+                    <div>{{ about_page.academic_journey|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Education</h2>
+                    <div>{{ about_page.education_timeline|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Career</h2>
+                    <div>{{ about_page.career_timeline|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Teaching Philosophy</h2>
+                    <div>{{ about_page.teaching_philosophy|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Research Philosophy</h2>
+                    <div>{{ about_page.research_philosophy|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Professional Memberships</h2>
+                    <div>{{ about_page.professional_memberships|markdown }}</div>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Languages & Skills</h2>
+                    <p><strong>Languages:</strong> {{ about_page.languages }}</p>
+                    <p><strong>Skills:</strong> {{ about_page.skills }}</p>
+                </section>
+
+                <section>
+                    <h2 class="font-serif text-3xl font-bold text-dark-blue mt-12 mb-4">Curriculum Vitae</h2>
+                    <a href="{{ about_page.cv_file.url }}" class="inline-block bg-professional-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-dark-blue transition-colors duration-300">Download CV</a>
+                </section>
+
+            </main>
+        {% else %}
+            <div class="text-center py-24">
+                <h2 class="font-serif text-3xl font-bold text-dark-blue">About Page Not Set</h2>
+                <p class="mt-4 text-lg text-gray-600">The content for the about page has not been configured yet.</p>
+                <p class="mt-2 text-gray-500">Please log in to the admin panel to set up the site.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
