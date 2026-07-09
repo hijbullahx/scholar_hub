@@ -1,3 +1,12 @@
 from django.shortcuts import render
+from .models import Publication
 
-# Create your views here.
+def publication_list_view(request):
+    """
+    Renders the publication list page.
+    """
+    publications = Publication.objects.all()
+    context = {
+        'publications': publications,
+    }
+    return render(request, 'publications/publication_list.html', context)

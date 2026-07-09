@@ -32,7 +32,7 @@
                             <p>{{ home_page.short_introduction|linebreaks }}</p>
                         </div>
                         <div class="mt-8 flex flex-wrap gap-4">
-                            <a href="#" class="inline-block bg-professional-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-dark-blue transition-colors duration-300">View Publications</a>
+                            <a href="{% url 'publications:publication_list' %}" class="inline-block bg-professional-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-dark-blue transition-colors duration-300">View Publications</a>
                             <a href="#" class="inline-block bg-gray-200 text-dark-blue font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-300">Read Blog</a>
                             <a href="#" class="inline-block bg-gray-200 text-dark-blue font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-300">Contact</a>
                         </div>
@@ -69,7 +69,13 @@
                 <div class="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <h3 class="font-serif text-xl font-bold text-dark-blue mb-4">Latest Publication</h3>
-                        <p class="font-sans text-gray-600">Content to be added.</p>
+                        {% if latest_publication %}
+                            <a href="#" class="font-sans text-lg font-semibold text-professional-blue hover:underline">{{ latest_publication.title }}</a>
+                            <p class="font-sans text-gray-600 mt-2">{{ latest_publication.authors }}</p>
+                            <p class="font-sans text-gray-500 text-sm mt-1">{{ latest_publication.publication_date|date:"F Y" }}</p>
+                        {% else %}
+                            <p class="font-sans text-gray-600">No publications available.</p>
+                        {% endif %}
                     </div>
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <h3 class="font-serif text-xl font-bold text-dark-blue mb-4">Latest Blog Post</h3>

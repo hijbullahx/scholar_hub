@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Publications{% endblock title %}
+
+{% block content %}
+<div class="bg-white py-16 lg:py-24">
+    <div class="container mx-auto px-6 lg:px-8">
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-dark-blue mb-12 text-center">Publications</h1>
+
+        {% if publications %}
+            <div class="space-y-12">
+                {% for pub in publications %}
+                    <div class="p-8 border rounded-lg shadow-sm bg-gray-50">
+                        <h2 class="font-serif text-2xl font-bold text-dark-blue mb-2">{{ pub.title }}</h2>
+                        <p class="font-sans text-lg text-gray-700 mb-4">{{ pub.authors }}</p>
+
+                        <div class="font-sans text-gray-600 mb-4">
+                            {% if pub.publication_type == 'journal' %}
+                                <p><em>{{ pub.journal_name }}</em>, Vol. {{ pub.volume }}, No. {{ pub.issue }}, pp. {{ pub.pages }}, {{ pub.publication_date|date:"Y" }}.</p>
+                            {% elif pub.publication_type == 'conference' %}
+                                <p><em>{{ pub.conference_name }}</em>, {{ pub.publication_date|date:"Y" }}.</p>
+                            {% elif pub.publication_type == 'book_chapter' %}
+                                <p>In <em>{{ pub.book_title }}</em>, pp. {{ pub.pages }}, {{ pub.publication_date|date:"Y" }}.</p>
+                            {% elif pub.publication_type == 'patent' %}
+                                <p>Patent No. {{ pub.patent_number }}, {{ pub.publication_date|date:"Y" }}.</p>
+                            {% endif %}
+                        </div>
+
+                        {% if pub.abstract %}
+                            <div class="prose prose-lg max-w-none mb-4">
+                                <h4 class="font-serif text-xl font-bold text-dark-blue">Abstract</h4>
+                                <p>{{ pub.abstract }}</p>
+                            </div>
+                        {% endif %}
+
+                        <div class="flex flex-wrap gap-4">
+                            {% if pub.doi %}
+                                <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer" class="inline-block bg-professional-blue text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-dark-blue transition-colors duration-300">DOI</a>
+                            {% endif %}
+                            {% if pub.pdf_file %}
+                                <a href="{{ pub.pdf_file.url }}" class="inline-block bg-gray-200 text-dark-blue font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-300">PDF</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-lg text-gray-600">There are no publications to display yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

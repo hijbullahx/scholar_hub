@@ -26,10 +26,29 @@
         }
       </script>
 </head>
-<body class="bg-gray-100 text-gray-800">
-    <div id="content">
+<body class="bg-gray-100 text-gray-800 flex flex-col min-h-screen">
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{% url 'pages:home' %}" class="font-serif text-2xl font-bold text-dark-blue">My Academic Site</a>
+            <div class="space-x-8">
+                <a href="{% url 'pages:home' %}" class="font-sans text-lg text-gray-700 hover:text-professional-blue">Home</a>
+                <a href="{% url 'pages:about' %}" class="font-sans text-lg text-gray-700 hover:text-professional-blue">About</a>
+                <a href="{% url 'publications:publication_list' %}" class="font-sans text-lg text-gray-700 hover:text-professional-blue">Publications</a>
+                <a href="#" class="font-sans text-lg text-gray-700 hover:text-professional-blue">Blog</a>
+                <a href="#" class="font-sans text-lg text-gray-700 hover:text-professional-blue">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
         {% block content %}
         {% endblock content %}
-    </div>
+    </main>
+
+    <footer class="bg-dark-blue text-white mt-auto">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; {% now "Y" %} My Academic Site. All Rights Reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
